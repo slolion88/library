@@ -1,0 +1,14 @@
+table {
+    border: 3px dotted black; 
+    border-collapse: collapse;
+}
+
+thead, tbody {
+    padding: 5px;
+}
+
+th, td {
+    border: 1px solid black;
+    width: 25vw;
+    text-align: left;
+}
