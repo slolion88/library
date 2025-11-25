@@ -3,31 +3,69 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" container="width=device-width, initial-scale=1.0">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <title>The Library</title>
 </head>
 
 <body>
-    <table>
-        <caption>Books in my library</caption>
-        <thead>
-            <tr>
-                <th id="title" scope="col">Title</th>
-                <th id="author" scope="col">Author</th>
-                <th id="pages" scope="col">Pages</th>
-                <th id="read" scope="col">Read?</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- rows will be added via javascript -->
-        </tbody>
+    <div class="content">
+        <h1 class="header">Books in The Library</h1>
 
-        <form action="#" method="get"></form>
+        <div class="main">
+            <table class="library-display">
+                <thead class="library-display">
+                    <tr>
+                        <th id="title-header" scope="col">Title</th>
+                        <th id="author-header" scope="col">Author</th>
+                        <th id="page-header" scope="col">Pages</th>
+                        <th id="read-header" scope="col">Read</th>
+                        <th id="delete-header" scope="col"></th>
+                    </tr>
+                </thead>
+                <tbody class="library-display">
 
-    </table>
+                </tbody>
+            </table>
+
+            <button class="new-book">New Book</button>
+
+            <dialog class="new-book">
+                <h1>Add New Book</h1>
+                <form class="new-book" action="#" method="get">
+                    <label for="title">Title: </label>
+                    <input id="title" type="text" name="new-title" autofocus>
+
+                    <label for="author">Author: </label>
+                    <input id="new-author" type="text" name="author">
+
+                    <label for="page-count">Pages: </label>
+                    <input id="page-count" type="number" name="page-count" min="1">
+
+                    <label for="read">Read: </label>
+                    <select id="read" name="read">
+                        <option value=null selected>Select...</option>
+                        <option value=true>Yes</option>
+                        <option value=false>No</option>
+                    </select>
+
+                    <button id="cancel" formmethod="dialog" value="cancel">Cancel</button>
+                    <button id="save" type="submit" value="save">Add to Shelf</button>
+                </form>
+            </dialog>
+        </div>
+
+        <div class="footer">
+            Photo by <a href="https://unsplash.com/@_timvancleef">_timvancleef</a> on
+            <a href="https://unsplash.com/">Unsplash</a>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 
