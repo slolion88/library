@@ -1,52 +1,108 @@
 const myLibrary = [];
 
-function Book(title, author, pages, read, id) {
+function Book(title, author, pages, read) {
     if (!new.target) {
-        throw Error("Use 'new' operator to call the constructor");
+        throw Error("Use 'new' operator to call the constructor.");
     }
 
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.read = read;
-    this.id = id;
+    this.id = self.crypto.randomUUID();
 }
 
-// Takes book details, creates new Book (w/ unique ID) and appends to myLibrary
-function addBookToLibrary(title, author, pages, read) {
-    const id = self.crypto.randomUUID();
-    const book = new Book(title, author, pages, read, id);
+Book.prototype.toggleRead = function () {
+    this.read = this.read ? false : true;
+}
+
+function addBookToLibrary(book) {
     myLibrary.push(book);
 }
 
-// For each Book in myLibrary, display as a row on a table
 function displayLibrary() {
-   const table= document.querySelector("tbody");
+    const table = document.querySelector("tbody");
 
-    for (const book of myLibrary) {
-        const title = document.createElement("td");
-        title.textContent = book.title;
+    // Remove any existing rows
+    while (table.childElementCount > 0) {
+        table.removeChild(table.firstChild);
+    }
 
-        const author = document.createElement("td");
-        author.textContent = book.author;
+    // Add new rows based on current library - if empty, display filler text
+    const fillerText = document.querySelector(".library-display#table-filler");
+    if (myLibrary.length == 0) {
+        fillerText.style.display = "block";
+    } else {
+        fillerText.style.display = "none";
 
-        const pages = document.createElement("td");
-        pages.textContent = book.pages;
+        myLibrary.forEach(book => {
+            const bookTitle = document.createElement("td");
+            bookTitle.textContent = book.title;
 
-        const read = document.createElement("td");
-        read.textContent = book.read;
+            const bookAuthor = document.createElement("td");
+            bookAuthor.textContent = book.author;
 
-        const row = document.createElement("tr");
-        row.appendChild(title);
-        row.appendChild(author);
-        row.appendChild(pages);
-        row.appendChild(read);
-        table.appendChild(row);
+            const bookPages = document.createElement("td");
+            bookPages.textContent = book.pages;
+
+            const bookRead = document.createElement("td");
+            const readButton = document.createElement("button");
+            readButton.className = "read";
+            readButton.textContent = book.read ? "Read" : "Unread";
+            bookRead.appendChild(readButton);
+
+            const newDelete = document.createElement("td");
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete";
+            newDelete.appendChild(deleteButton);
+
+            const newRow = document.createElement("tr");
+            newRow.setAttribute("data-book_uuid", book.id);
+
+            newRow.appendChild(bookTitle);
+            newRow.appendChild(bookAuthor);
+            newRow.appendChild(bookPages);
+            newRow.appendChild(bookRead);
+            newRow.appendChild(newDelete);
+
+            table.appendChild(newRow);
+        });
     }
 }
 
-addBookToLibrary("To Kill A Mockingbird", "Harper Lee", 336, "Read");
-addBookToLibrary("1984", "George Orwell", 328, "Unread");
-addBookToLibrary("Pride and Prejudice", "Jane Austen", 435, "Read");
-addBookToLibrary("The Great Gatsby", "F. Scott FitzGerald", 208,"Read");
-addBookToLibrary("The Catcher in the Rye", "J.D. Salinger", 234, "Unread");
+const displayButtons = document.querySelector(".main");
+displayButtons.addEventListener("click", event => {
+    if (event.target.nodeName === "BUTTON") {
+        const bookID = event.target.parentElement.parentElement.dataset.book_uuid;
+        const dialog = document.querySelector("dialog");
+
+        switch (event.target.textContent) {
+            case "New Book":
+                // getNewBook();
+                dialog.showModal();
+                break;
+            case "Read":
+            case "Unread":
+                for (let i = 0; i < myLibrary.length; i++) {
+                    if (bookID === myLibrary[i].id) {
+                        myLibrary[i].toggleRead();
+                        break;
+                    }
+                }
+                break;
+            case "Delete":
+                for (let i = 0; i < myLibrary.length; i++) {
+                    if (bookID === myLibrary[i].id) {
+                        myLibrary.splice(i, 1);
+                        break;
+                    }
+                }
+                break;
+            case "Add to Shelf":
+                dialog.close();
+                document.querySelector("form").reset();
+        }
+        displayLibrary();
+    }
+});
