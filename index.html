@@ -39,8 +39,7 @@
 
             <dialog class="new-book">
                 <h1>Add New Book</h1>
-                
-                <form class="new-book" name="new-book" action="#" method="post">
+                <form class="new-book" name="new-book" action="#" method="post" onsubmit="return validateBookInput(event)">
                     <label for="title">Title: </label>
                     <input id="title" type="text" name="title" autofocus>
 
@@ -52,12 +51,12 @@
 
                     <label for="read">Read: </label>
                     <select id="read" name="read">
-                        <option value=null selected>Select...</option>
-                        <option value=true>Yes</option>
-                        <option value=false>No</option>
+                        <option value="select" selected>Select...</option>
+                        <option value="read">Yes</option>
+                        <option value="unread">No</option>
                     </select>
 
-                    <button id="cancel" formmethod="dialog" value="cancel">Cancel</button>
+                    <button id="cancel" type="button" formmethod="dialog" value="cancel">Cancel</button>
                     <button id="save" type="submit" value="save">Add to Shelf</button>
                 </form>
             </dialog>

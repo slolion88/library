@@ -71,6 +71,55 @@ function displayLibrary() {
     }
 }
 
+function validateBookInput(event) {
+    event.preventDefault();
+
+    let title = document.forms["new-book"]["title"].value;
+    if (title === "") {
+        alert("A book title must be entered.");
+        return false;
+    } else {
+        title = title.trim();
+        for (const book of myLibrary) {
+            if (title === book.title) {
+                alert("This book is already on the shelf!");
+                return false;
+            }
+        }
+    }
+
+    let author = document.forms["new-book"]["author"].value;
+    if (author === "") {
+        alert("A book author must be entered.");
+        return false;
+    } else {
+        author = author.trim();
+    }
+
+    let pages = document.forms["new-book"]["pages"].value;
+    if (pages === "") {
+        alert("The page count must be entered.");
+        return false;
+    }
+
+    let read = document.forms["new-book"]["read"].value;
+    if (read === "select") {
+        alert("Select whether or not this book has been read.");
+        return false;
+    } else {
+        if (read === "read") {
+            read = true;
+        } else {
+            read = false;
+        }
+    }
+
+    addBookToLibrary(new Book(title, author, pages, read));
+    document.querySelector("form").reset();
+    displayLibrary();
+    return true;
+}
+
 const displayButtons = document.querySelector(".main");
 displayButtons.addEventListener("click", event => {
     if (event.target.nodeName === "BUTTON") {
@@ -79,7 +128,6 @@ displayButtons.addEventListener("click", event => {
 
         switch (event.target.textContent) {
             case "New Book":
-                // getNewBook();
                 dialog.showModal();
                 break;
             case "Read":
@@ -100,9 +148,10 @@ displayButtons.addEventListener("click", event => {
                 }
                 break;
             case "Add to Shelf":
+            case "Cancel":
                 dialog.close();
-                document.querySelector("form").reset();
         }
+
         displayLibrary();
     }
 });
